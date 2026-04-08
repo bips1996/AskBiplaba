@@ -1,0 +1,347 @@
+{
+  "info": {
+    "_postman_id": "a1b2c3d4-e5f6-7890-abcd-ef1234567890",
+    "name": "AskBiplaba API",
+    "description": "API collection for AskBiplaba Spring Boot application - GitHub integration, PDF parsing, and health monitoring",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+    "_exporter_id": "12345"
+  },
+  "item": [
+    {
+      "name": "Health & Monitoring",
+      "item": [
+        {
+          "name": "Health Check",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/api/v1/health",
+              "host": ["{{base_url}}"],
+              "path": ["api", "v1", "health"]
+            },
+            "description": "Check if the application is running and healthy"
+          },
+          "response": [],
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "pm.test(\"Status code is 200\", function () {",
+                  "    pm.response.to.have.status(200);",
+                  "});",
+                  "",
+                  "pm.test(\"Response has status UP\", function () {",
+                  "    var jsonData = pm.response.json();",
+                  "    pm.expect(jsonData.status).to.eql(\"UP\");",
+                  "});",
+                  "",
+                  "pm.test(\"Response has service name\", function () {",
+                  "    var jsonData = pm.response.json();",
+                  "    pm.expect(jsonData.service).to.eql(\"AskBiplaba\");",
+                  "});"
+                ],
+                "type": "text/javascript"
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "GitHub Integration",
+      "item": [
+        {
+          "name": "Fetch All Repositories",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/api/v1/github/repositories",
+              "host": ["{{base_url}}"],
+              "path": ["api", "v1", "github", "repositories"]
+            },
+            "description": "Fetches all GitHub repositories for the authenticated user (excludes forks and archived repos). Requires GITHUB_TOKEN environment variable to be set in the application."
+          },
+          "response": [],
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "pm.test(\"Status code is 200\", function () {",
+                  "    pm.response.to.have.status(200);",
+                  "});",
+                  "",
+                  "pm.test(\"Response is an array\", function () {",
+                  "    var jsonData = pm.response.json();",
+                  "    pm.expect(jsonData).to.be.an('array');",
+                  "});",
+                  "",
+                  "pm.test(\"Each repo has required fields\", function () {",
+                  "    var jsonData = pm.response.json();",
+                  "    if (jsonData.length > 0) {",
+                  "        pm.expect(jsonData[0]).to.have.property('name');",
+                  "        pm.expect(jsonData[0]).to.have.property('source');",
+                  "        pm.expect(jsonData[0].source).to.eql('github');",
+                  "    }",
+                  "});",
+                  "",
+                  "pm.test(\"Repository count logged\", function () {",
+                  "    var jsonData = pm.response.json();",
+                  "    console.log('Total repositories fetched: ' + jsonData.length);",
+                  "});"
+                ],
+                "type": "text/javascript"
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "PDF Processing",
+      "item": [
+        {
+          "name": "Extract Text from PDF",
+          "request": {
+            "method": "POST",
+            "header": [],
+            "body": {
+              "mode": "formdata",
+              "formdata": [
+                {
+                  "key": "file",
+                  "type": "file",
+                  "src": [],
+                  "description": "Select a PDF file to upload"
+                }
+              ]
+            },
+            "url": {
+              "raw": "{{base_url}}/api/v1/pdf/extract",
+              "host": ["{{base_url}}"],
+              "path": ["api", "v1", "pdf", "extract"]
+            },
+            "description": "Upload a PDF file and extract text content. Returns filename, extracted text, and character count."
+          },
+          "response": [],
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "pm.test(\"Status code is 200\", function () {",
+                  "    pm.response.to.have.status(200);",
+                  "});",
+                  "",
+                  "pm.test(\"Response has required fields\", function () {",
+                  "    var jsonData = pm.response.json();",
+                  "    pm.expect(jsonData).to.have.property('filename');",
+                  "    pm.expect(jsonData).to.have.property('extractedText');",
+                  "    pm.expect(jsonData).to.have.property('characterCount');",
+                  "});",
+                  "",
+                  "pm.test(\"Character count matches text length\", function () {",
+                  "    var jsonData = pm.response.json();",
+                  "    pm.expect(jsonData.characterCount).to.eql(jsonData.extractedText.length);",
+                  "});",
+                  "",
+                  "pm.test(\"Character count logged\", function () {",
+                  "    var jsonData = pm.response.json();",
+                  "    console.log('Extracted ' + jsonData.characterCount + ' characters from ' + jsonData.filename);",
+                  "});"
+                ],
+                "type": "text/javascript"
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "LinkedIn Integration",
+      "item": [
+        {
+          "name": "Upload LinkedIn Profile",
+          "request": {
+            "method": "POST",
+            "header": [],
+            "body": {
+              "mode": "formdata",
+              "formdata": [
+                {
+                  "key": "file",
+                  "type": "file",
+                  "src": [],
+                  "description": "Select a LinkedIn profile JSON file to upload"
+                }
+              ]
+            },
+            "url": {
+              "raw": "{{base_url}}/api/v1/linkedin/upload",
+              "host": ["{{base_url}}"],
+              "path": ["api", "v1", "linkedin", "upload"]
+            },
+            "description": "Upload a LinkedIn profile JSON file and map it to common format. Returns structured profile data with experiences, education, skills, and projects."
+          },
+          "response": [],
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "pm.test(\"Status code is 200\", function () {",
+                  "    pm.response.to.have.status(200);",
+                  "});",
+                  "",
+                  "pm.test(\"Response has required fields\", function () {",
+                  "    var jsonData = pm.response.json();",
+                  "    pm.expect(jsonData).to.have.property('name');",
+                  "    pm.expect(jsonData).to.have.property('headline');",
+                  "    pm.expect(jsonData).to.have.property('source');",
+                  "    pm.expect(jsonData.source).to.eql('linkedin');",
+                  "});",
+                  "",
+                  "pm.test(\"Profile has structured data\", function () {",
+                  "    var jsonData = pm.response.json();",
+                  "    pm.expect(jsonData).to.have.property('experiences');",
+                  "    pm.expect(jsonData).to.have.property('educations');",
+                  "    pm.expect(jsonData).to.have.property('skills');",
+                  "    pm.expect(jsonData).to.have.property('projects');",
+                  "});",
+                  "",
+                  "pm.test(\"Profile details logged\", function () {",
+                  "    var jsonData = pm.response.json();",
+                  "    console.log('Processed LinkedIn profile for: ' + jsonData.name);",
+                  "    console.log('Total experiences: ' + jsonData.experiences.length);",
+                  "    console.log('Total skills: ' + jsonData.skills.length);",
+                  "});"
+                ],
+                "type": "text/javascript"
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Portfolio Integration",
+      "item": [
+        {
+          "name": "Fetch Portfolio Data",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/api/v1/portfolio",
+              "host": ["{{base_url}}"],
+              "path": ["api", "v1", "portfolio"]
+            },
+            "description": "Fetches and parses portfolio website data using HTML scraping. Uses PORTFOLIO_URL environment variable (default: https://www.biplaba.me)."
+          },
+          "response": [],
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "pm.test(\"Status code is 200\", function () {",
+                  "    pm.response.to.have.status(200);",
+                  "});",
+                  "",
+                  "pm.test(\"Response has required fields\", function () {",
+                  "    var jsonData = pm.response.json();",
+                  "    pm.expect(jsonData).to.have.property('name');",
+                  "    pm.expect(jsonData).to.have.property('title');",
+                  "    pm.expect(jsonData).to.have.property('source');",
+                  "    pm.expect(jsonData.source).to.eql('portfolio');",
+                  "});",
+                  "",
+                  "pm.test(\"Portfolio has structured data\", function () {",
+                  "    var jsonData = pm.response.json();",
+                  "    pm.expect(jsonData).to.have.property('projects');",
+                  "    pm.expect(jsonData).to.have.property('skills');",
+                  "    pm.expect(jsonData).to.have.property('socialLinks');",
+                  "});",
+                  "",
+                  "pm.test(\"Portfolio details logged\", function () {",
+                  "    var jsonData = pm.response.json();",
+                  "    console.log('Fetched portfolio for: ' + jsonData.name);",
+                  "    console.log('Years of experience: ' + jsonData.yearsOfExperience);",
+                  "    console.log('Total projects: ' + jsonData.projects.length);",
+                  "});"
+                ],
+                "type": "text/javascript"
+              }
+            }
+          ]
+        },
+        {
+          "name": "Fetch Custom Portfolio URL",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/api/v1/portfolio/custom?url=https://www.biplaba.me",
+              "host": ["{{base_url}}"],
+              "path": ["api", "v1", "portfolio", "custom"],
+              "query": [
+                {
+                  "key": "url",
+                  "value": "https://www.biplaba.me",
+                  "description": "Custom portfolio website URL"
+                }
+              ]
+            },
+            "description": "Fetches and parses portfolio data from a custom URL. Useful for testing different portfolio websites."
+          },
+          "response": [],
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "pm.test(\"Status code is 200\", function () {",
+                  "    pm.response.to.have.status(200);",
+                  "});",
+                  "",
+                  "pm.test(\"Response has portfolio data\", function () {",
+                  "    var jsonData = pm.response.json();",
+                  "    pm.expect(jsonData).to.have.property('name');",
+                  "    pm.expect(jsonData).to.have.property('projects');",
+                  "});"
+                ],
+                "type": "text/javascript"
+              }
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "event": [
+    {
+      "listen": "prerequest",
+      "script": {
+        "type": "text/javascript",
+        "exec": [""]
+      }
+    },
+    {
+      "listen": "test",
+      "script": {
+        "type": "text/javascript",
+        "exec": [""]
+      }
+    }
+  ],
+  "variable": [
+    {
+      "key": "base_url",
+      "value": "http://localhost:8080",
+      "type": "string"
+    }
+  ]
+}

@@ -1,0 +1,88 @@
+{
+  "name": "Biplaba Samantaray",
+  "headline": "Senior Software Engineer | Java, Spring Boot, Cloud Architecture",
+  "summary": "Experienced software engineer with 5+ years of expertise in building scalable enterprise applications. Passionate about clean code, microservices architecture, and cloud-native solutions.",
+  "location": "Bangalore, India",
+  "email": "biplaba@example.com",
+  "experience": [
+    {
+      "company": "Tech Solutions Inc",
+      "title": "Senior Software Engineer",
+      "location": "Bangalore, India",
+      "startDate": "2022-01",
+      "endDate": "Present",
+      "description": "Leading development of microservices-based e-commerce platform serving 1M+ users",
+      "highlights": [
+        "Architected and implemented RESTful APIs using Spring Boot 3.x",
+        "Reduced API response time by 40% through caching and optimization",
+        "Mentored team of 5 junior developers in best practices and design patterns"
+      ]
+    },
+    {
+      "company": "Digital Innovations Ltd",
+      "title": "Software Engineer",
+      "location": "Pune, India",
+      "startDate": "2019-06",
+      "endDate": "2021-12",
+      "description": "Developed enterprise applications for banking and finance sector",
+      "highlights": [
+        "Built payment processing system handling $10M+ daily transactions",
+        "Implemented CI/CD pipelines reducing deployment time by 60%",
+        "Achieved 95% code coverage with comprehensive unit and integration tests"
+      ]
+    }
+  ],
+  "education": [
+    {
+      "school": "National Institute of Technology",
+      "degree": "Bachelor of Technology",
+      "fieldOfStudy": "Computer Science and Engineering",
+      "startDate": "2015-07",
+      "endDate": "2019-05",
+      "description": "CGPA: 8.5/10. Focus on algorithms, data structures, and software engineering."
+    }
+  ],
+  "skills": [
+    "Java",
+    "Spring Boot",
+    "Spring Cloud",
+    "Microservices",
+    "REST APIs",
+    "PostgreSQL",
+    "MongoDB",
+    "Docker",
+    "Kubernetes",
+    "AWS",
+    "Azure",
+    "Apache Kafka",
+    "Redis",
+    "Git",
+    "Maven",
+    "JUnit",
+    "Mockito"
+  ],
+  "projects": [
+    {
+      "name": "AskBiplaba - AI-Powered Resume Assistant",
+      "description": "A Spring Boot application that extracts and processes resume data from multiple sources (PDF, GitHub, LinkedIn) for intelligent portfolio management",
+      "url": "https://github.com/bips1996/askbiplaba",
+      "technologies": [
+        "Spring Boot 3",
+        "PostgreSQL",
+        "Apache PDFBox",
+        "Docker",
+        "GitHub API"
+      ],
+      "startDate": "2026-03",
+      "endDate": "Present"
+    },
+    {
+      "name": "Distributed Task Scheduler",
+      "description": "Built a fault-tolerant distributed task scheduling system using Spring Boot and Redis",
+      "url": "https://github.com/bips1996/task-scheduler",
+      "technologies": ["Java 17", "Spring Boot", "Redis", "Quartz Scheduler"],
+      "startDate": "2023-09",
+      "endDate": "2024-02"
+    }
+  ]
+}
