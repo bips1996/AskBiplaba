@@ -1,0 +1,110 @@
+{
+  "info": {
+    "name": "AskBiplaba",
+    "description": "RAG demo: health, chat, reindex, and portal data refresh.\n\nCollection variable `baseUrl` defaults to http://localhost:8080. Server must have OPENAI_API_KEY for /api/chat and for reindex/sync that embeds text.",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    {
+      "key": "baseUrl",
+      "value": "http://localhost:8080"
+    }
+  ],
+  "item": [
+    {
+      "name": "Health",
+      "item": [
+        {
+          "name": "Health check",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": "{{baseUrl}}/health"
+          }
+        }
+      ]
+    },
+    {
+      "name": "Chat",
+      "item": [
+        {
+          "name": "Ask question",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"question\": \"What is your experience with Java?\"\n}"
+            },
+            "url": "{{baseUrl}}/api/chat"
+          }
+        }
+      ]
+    },
+    {
+      "name": "Admin",
+      "item": [
+        {
+          "name": "Reindex",
+          "request": {
+            "method": "POST",
+            "header": [],
+            "description": "Rebuilds the vector store from .md/.txt under datasync.directory (default external-data/).",
+            "url": "{{baseUrl}}/admin/reindex"
+          }
+        }
+      ]
+    },
+    {
+      "name": "Data sync",
+      "item": [
+        {
+          "name": "Refresh all + reindex",
+          "request": {
+            "method": "POST",
+            "header": [],
+            "description": "Pulls resume (Drive), GitHub, portfolio into sync dir; reindexes when reindex=true.",
+            "url": "{{baseUrl}}/api/data/refresh/all?reindex=true"
+          }
+        },
+        {
+          "name": "Refresh all (no reindex)",
+          "request": {
+            "method": "POST",
+            "header": [],
+            "url": "{{baseUrl}}/api/data/refresh/all?reindex=false"
+          }
+        },
+        {
+          "name": "Refresh resume only",
+          "request": {
+            "method": "POST",
+            "header": [],
+            "url": "{{baseUrl}}/api/data/refresh/resume?reindex=false"
+          }
+        },
+        {
+          "name": "Refresh GitHub only",
+          "request": {
+            "method": "POST",
+            "header": [],
+            "url": "{{baseUrl}}/api/data/refresh/github?reindex=false"
+          }
+        },
+        {
+          "name": "Refresh portfolio only",
+          "request": {
+            "method": "POST",
+            "header": [],
+            "url": "{{baseUrl}}/api/data/refresh/portfolio?reindex=false"
+          }
+        }
+      ]
+    }
+  ]
+}
