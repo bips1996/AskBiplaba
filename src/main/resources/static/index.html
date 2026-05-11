@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>AskBiplaba</title>
+  <style>
+    body { font-family: system-ui, sans-serif; max-width: 42rem; margin: 2rem auto; padding: 0 1rem; }
+    h1 { font-size: 1.25rem; }
+    #log { white-space: pre-wrap; border: 1px solid #ccc; border-radius: 6px; padding: 1rem; min-height: 12rem; background: #fafafa; }
+    textarea { width: 100%; min-height: 4rem; margin: 0.5rem 0; }
+    button { margin-right: 0.5rem; }
+  </style>
+</head>
+<body>
+  <h1>AskBiplaba</h1>
+  <p>Ask a question. Indexed text comes only from <strong>Pull from portals</strong> (saved as <code>.md</code> under <code>external-data/</code> when you run from the repo root), then <strong>Reindex</strong>.</p>
+  <textarea id="q" placeholder="What projects has Biplaba worked on?"></textarea>
+  <div>
+    <button type="button" id="send">Send</button>
+    <button type="button" id="pull">Pull from portals + reindex</button>
+    <button type="button" id="reindex">Reindex only</button>
+  </div>
+  <div id="log"></div>
+  <script>
+    const log = document.getElementById('log');
+    function append(role, text) {
+      log.textContent += role + ': ' + text + '\n\n';
+    }
+    document.getElementById('send').onclick = async () => {
+      const question = document.getElementById('q').value.trim();
+      if (!question) return;
+      append('You', question);
+      const res = await fetch('/api/chat', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ question })
+      });
+      const data = await res.json();
+      if (!res.ok) {
+        append('Error', data.error || JSON.stringify(data));
+        return;
+      }
+      append('AskBiplaba', data.answer);
+    };
+    document.getElementById('pull').onclick = async () => {
+      const res = await fetch('/api/data/refresh/all?reindex=true', { method: 'POST' });
+      const data = await res.json();
+      if (!res.ok) {
+        append('Error', data.error || JSON.stringify(data));
+        return;
+      }
+      append('System', JSON.stringify(data, null, 2));
+    };
+    document.getElementById('reindex').onclick = async () => {
+      const res = await fetch('/admin/reindex', { method: 'POST' });
+      const data = await res.json();
+      append('System', JSON.stringify(data, null, 2));
+    };
+  </script>
+</body>
+</html>

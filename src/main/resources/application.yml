@@ -2,21 +2,6 @@ spring:
   application:
     name: askbiplaba
 
-  datasource:
-    url: jdbc:postgresql://localhost:5433/askbiplaba
-    username: postgres
-    password: postgres
-    driver-class-name: org.postgresql.Driver
-
-  jpa:
-    hibernate:
-      ddl-auto: update
-    show-sql: true
-    properties:
-      hibernate:
-        dialect: org.hibernate.dialect.PostgreSQLDialect
-        format_sql: true
-
 server:
   port: 8080
 
@@ -24,4 +9,35 @@ logging:
   level:
     com.askbiplaba: DEBUG
     org.springframework.web: INFO
-    org.hibernate.SQL: DEBUG
+
+openai:
+  api-key: ${OPENAI_API_KEY:}
+  base-url: https://api.openai.com/v1
+  embedding-model: text-embedding-3-small
+  chat-model: gpt-4.1-mini
+  max-chunk-chars: 1000
+  chunk-overlap-chars: 120
+  retrieval-top-k: 5
+  embedding-batch-size: 8
+  embedding-max-chars-per-input: 24000
+  embedding-min-delay-between-batches-ms: 250
+  embedding-max-retries: 8
+  embedding-retry-base-delay-ms: 1000
+
+datasync:
+  directory: ${user.dir}/external-data
+  resume-google-file-id: 12Oio-7HGZuMarqoA30lOiYIMuYN4hjCY
+  github-username: bips1996
+  portfolio-url: https://www.biplaba.me/
+  github-token: ${GITHUB_TOKEN:}
+  github-repos-list-page-size: 60
+  github-repos-to-detail: 6
+  github-commits-per-repo: 12
+  github-pulls-per-repo: 8
+  github-readme-max-chars: 6000
+  github-pull-body-max-chars: 600
+  github-commit-message-max-chars: 120
+  github-request-delay-ms: 120
+  github-pulls-only-merged: true
+  portfolio-max-pages: 6
+  portfolio-request-delay-ms: 220
